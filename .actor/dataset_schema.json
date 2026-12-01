@@ -1,0 +1,35 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Customers",
+            "transformation": {
+                "fields": ["input", "found", "address", "nearest", "nearest_place", "distance", "minutes", "units", "by_road", "straight_line", "mode", "route", "latitude", "longitude", "nearest_latitude", "nearest_longitude", "note", "error"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "input": { "label": "Customer", "format": "text" },
+                    "found": { "label": "Found", "format": "boolean" },
+                    "address": { "label": "Found as", "format": "text" },
+                    "nearest": { "label": "Nearest location", "format": "text" },
+                    "nearest_place": { "label": "Its place", "format": "text" },
+                    "distance": { "label": "Distance", "format": "number" },
+                    "minutes": { "label": "Minutes", "format": "number" },
+                    "units": { "label": "Units", "format": "text" },
+                    "by_road": { "label": "By road", "format": "boolean" },
+                    "straight_line": { "label": "Straight line", "format": "number" },
+                    "mode": { "label": "Mode", "format": "text" },
+                    "route": { "label": "Route", "format": "text" },
+                    "latitude": { "label": "Customer latitude", "format": "number" },
+                    "longitude": { "label": "Customer longitude", "format": "number" },
+                    "nearest_latitude": { "label": "Location latitude", "format": "number" },
+                    "nearest_longitude": { "label": "Location longitude", "format": "number" },
+                    "note": { "label": "Note", "format": "text" },
+                    "error": { "label": "Error", "format": "text" }
+                }
+            }
+        }
+    }
+}

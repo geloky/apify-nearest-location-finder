@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "nearest-location-finder",
+    "title": "Nearest Location Finder",
+    "description": "Find the nearest of your stores, offices or depots for every customer on a list, by road or in a straight line. Addresses or coordinates, worldwide. Each customer gets its nearest location, the distance and the travel time. $1.25 per 1,000 lookups.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 1024,
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "output": "./output_schema.json",
+    "dockerfile": "./Dockerfile"
+}

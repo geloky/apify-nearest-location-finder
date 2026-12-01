@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Nearest Location Finder results",
+    "description": "The nearest location of each customer, in the order given.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Customers",
+            "description": "One row per customer: the nearest location, the distance and the travel time.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        }
+    }
+}

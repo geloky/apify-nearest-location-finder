@@ -1,0 +1,50 @@
+{
+    "title": "Nearest Location Finder",
+    "description": "Paste your customers and your locations. Each customer gets the nearest location, with the distance and the travel time.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "customers": {
+            "title": "Customers",
+            "type": "array",
+            "description": "One customer per line: an address, like 1060 W Addison St, Chicago, IL, or a point written latitude,longitude, like 41.8789,-87.6359.",
+            "editor": "stringList",
+            "prefill": ["1060 W Addison St, Chicago, IL 60613", "41.8789,-87.6359"]
+        },
+        "locations": {
+            "title": "Locations",
+            "type": "array",
+            "description": "Your stores, offices, depots or clinics, one per line, up to 500: a name, |, then an address or a point, like Loop | 41.8827,-87.6233. Without a name, the place names itself.",
+            "editor": "stringList",
+            "prefill": ["Loop | 41.8827,-87.6233", "Lincoln Park | 41.9214,-87.6513", "Hyde Park | 41.7943,-87.5907", "Magnificent Mile | 875 N Michigan Ave, Chicago, IL 60611"]
+        },
+        "travelMode": {
+            "title": "Travel mode",
+            "type": "string",
+            "description": "By car or on foot: the 3 closest locations in a straight line are measured by road and the nearest by road wins. Straight line: the nearest as the crow flies, with no travel time.",
+            "editor": "select",
+            "enum": ["car", "walk", "straight"],
+            "enumTitles": ["Car", "Walking", "Straight line"],
+            "default": "car"
+        },
+        "route": {
+            "title": "Route",
+            "type": "string",
+            "description": "The fastest route, or the shortest one. Not used for a straight line.",
+            "editor": "select",
+            "enum": ["fastest", "shortest"],
+            "enumTitles": ["Fastest", "Shortest"],
+            "default": "fastest"
+        },
+        "units": {
+            "title": "Units",
+            "type": "string",
+            "description": "Miles or kilometers, for the distances.",
+            "editor": "select",
+            "enum": ["mi", "km"],
+            "enumTitles": ["Miles", "Kilometers"],
+            "default": "mi"
+        }
+    },
+    "required": ["customers", "locations"]
+}
