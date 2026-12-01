@@ -158,12 +158,10 @@ export function toRow(input, customer, result, sent, settings) {
     }
     const at = result.nearest ? sent[result.nearest.index] : null;
     if (!at) {
-        return { input, found: true, address: result.address ?? undefined, latitude: result.latitude, longitude: result.longitude, error: 'No location was matched.' };
+        return { input, found: true, address: result.address ?? customer.query, latitude: result.latitude, longitude: result.longitude, error: 'No location was matched.' };
     }
-    const row = { input, found: true };
-    if (customer.kind === 'address') {
-        row.address = result.address;
-    }
+    // found as: the address found, or the point as given (a missing value shows as "undefined" in Apify's table)
+    const row = { input, found: true, address: customer.kind === 'address' ? result.address : customer.query };
     Object.assign(row, {
         latitude: result.latitude,
         longitude: result.longitude,

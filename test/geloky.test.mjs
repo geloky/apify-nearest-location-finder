@@ -139,8 +139,8 @@ test('toRow: by road, in a straight line, routing busy, not found, no place', ()
     const row = toRow('X', { kind: 'address' }, result, sent, settings);
     assert.deepEqual([row.nearest, row.nearest_place, row.distance, row.minutes, row.by_road, row.address], ['Magnificent Mile', '875 N Michigan Ave, Chicago, Illinois, 60611', 1.1, 6.5, true, 'Found X']);
     assert.equal('note' in row, false);
-    const straight = toRow('1,1', { kind: 'point' }, { ...result, nearest: { index: 0, latitude: 41.88, longitude: -87.62 }, road_distance: null, travel_time: null, by_road: false }, sent, readSettings({ travelMode: 'straight' }));
-    assert.deepEqual([straight.nearest, straight.nearest_place, straight.distance, straight.minutes, straight.route, 'address' in straight, 'note' in straight], ['Loop', '41.8827,-87.6233', 0.8, null, null, false, false]);
+    const straight = toRow('1,1', { kind: 'point', query: '1,1' }, { ...result, nearest: { index: 0, latitude: 41.88, longitude: -87.62 }, road_distance: null, travel_time: null, by_road: false }, sent, readSettings({ travelMode: 'straight' }));
+    assert.deepEqual([straight.nearest, straight.nearest_place, straight.distance, straight.minutes, straight.route, straight.address, 'note' in straight], ['Loop', '41.8827,-87.6233', 0.8, null, null, '1,1', false], 'a point is found as itself');
     const busy = toRow('1,1', { kind: 'point' }, { ...result, road_distance: null, travel_time: null, by_road: false, reason: 'unavailable' }, sent, settings);
     assert.match(busy.note, /routing was busy/);
     assert.match(toRow('1,1', { kind: 'point' }, { ...result, by_road: false, road_distance: null, reason: 'no_road' }, sent, settings).note, /no road leads there/);

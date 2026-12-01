@@ -23,7 +23,7 @@ For each customer:
 - `nearest`: the name of its nearest location, and `nearest_place`: the address found for it, or its point
 - `distance` in miles or km, by road (or in a straight line), and `minutes`: the travel time
 - `straight_line`: the distance as the crow flies, and `by_road`: whether `distance` was measured by road
-- `address`: the address found for the customer, when you gave an address
+- `address`: the address found for the customer, or its point when you gave a point
 - the points of both: `latitude`, `longitude`, `nearest_latitude` and `nearest_longitude`
 
 ## Input
