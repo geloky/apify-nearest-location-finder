@@ -108,6 +108,7 @@ customers.
 - The Geloky API and MCP server for your own code and AI assistants: [geloky.com/help-api](https://geloky.com/help-api).
 - Geloky's other Actors: [Batch Geocoder](https://apify.com/geloky/batch-geocoder),
   [Distance Calculator](https://apify.com/geloky/distance-calculator),
-  [Distance Matrix](https://apify.com/geloky/distance-matrix) and
+  [Distance Matrix](https://apify.com/geloky/distance-matrix),
+  [US ZIP Code, County & City Lookup](https://apify.com/geloky/us-zip-code-county-city-lookup) and
   [ZIP Codes Within Radius](https://apify.com/geloky/zip-codes-within-radius).
 - Questions or a problem: [hello@geloky.com](mailto:hello@geloky.com).
